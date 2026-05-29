@@ -1,6 +1,6 @@
-# Glossary — fascia, TCM, imaging terms
+# Glossary — fascia, TCM, ethnopharmacology, imaging terms
 
-Quick-reference. Definitions tuned for someone with a medical-AI / radiomics background who doesn't routinely work in this domain.
+Quick-reference. Definitions tuned for someone with a medical-AI / radiomics background who doesn't routinely work in this domain. Organized roughly by track (`docs/tracks.md`): fascia/imaging/sensors serve Track 1/3; the ethnopharmacology, neuroimmune, mind-body, and integrative-evidence sections serve Tracks 2–5.
 
 ## Fascia / connective tissue terms
 
@@ -63,3 +63,50 @@ Quick-reference. Definitions tuned for someone with a medical-AI / radiomics bac
 - **Neil Theise** — NYU. Pathologist. Lead author on the 2018 interstitium paper.
 - **Qiufu Ma** — Dana-Farber / Harvard. Sensory neurobiologist. Author of the 2021 *Nature* PROKR2 paper. **The mechanistic anchor.**
 - **Kwang-Sup Soh** — Seoul National. Revived the Primo Vascular System line (treat with calibration per §1c of lit-review).
+- **Qiufu Ma** — Dana-Farber/Harvard. PROKR2 vagal-adrenal axis (Ma 2021 *Nature*). The mechanistic anchor for Tracks 1+3.
+- **Tu Youyou (屠呦呦)** — China Academy of Chinese Medical Sciences. Derived artemisinin from *Artemisia annua* guided by a 4th-century text; 2015 Nobel in Medicine. The archetype of Track 2 done right.
+
+## Ethnopharmacology / natural-product terms (Track 2)
+
+- **Ethnopharmacology.** Study of traditionally-used medicinal substances and their bioactivity — the scientific bridge from traditional pharmacopeia to validated pharmacology.
+- **Pharmacognosy.** The study of drugs derived from natural sources (plants, fungi, etc.); the chemistry-and-identification side of ethnopharmacology.
+- **Natural product / bioactive compound.** A single chemical entity isolated from a traditional remedy (e.g., artemisinin, berberine, triptolide). The unit of validated Track-2 evidence.
+- **Network pharmacology.** Computational approach modeling a herb/formula as many compounds hitting many targets across a biological network. Powerful in principle; in practice a large share of papers stop at *in silico* target-list generation with **no wet-lab or clinical validation** — the Track-2 noise floor.
+- **Multi-omics integration.** Combining transcriptomics/proteomics/metabolomics to support a mechanism claim. A marker (not a guarantee) of a higher-rigor Track-2 paper.
+- **Herb-drug interaction (HDI).** Pharmacokinetic/dynamic interaction between a botanical and a conventional drug (e.g., St. John's wort inducing CYP3A4). A core safety signal.
+- **Adulteration / contamination.** Traditional products spiked with undeclared pharmaceuticals or contaminated with heavy metals/pesticides. A recurring safety theme in the feed.
+- **Aristolochic acid nephropathy.** The cautionary archetype — a traditional herbal constituent causing kidney failure and urothelial cancer. Track 2's reminder that "natural" ≠ "safe."
+- **ChEMBL / PubChem.** Public databases of bioactive molecules + their assayed targets. The entity-linking anchors for a rigorous compound→target knowledge graph (project H).
+- **Reactome.** Curated pathway database; the pathway layer for linking compounds to mechanism.
+
+## Neuroimmune / neuromodulation terms (Track 3)
+
+- **Vagal-adrenal axis.** The reflex circuit Ma 2021 showed EA at ST36 drives: sensory neuron → vagal efferent → adrenal catecholamine release → systemic anti-inflammatory effect.
+- **PROKR2.** Prokineticin receptor 2; marks the deep-fascia sensory neurons whose presence/absence gates the vagal-adrenal acupuncture effect.
+- **Bioelectronic medicine.** The mainstream field treating disease by modulating neural circuits (esp. the vagus nerve) — the Western discipline acupuncture/EA mechanistically converges with.
+- **taVNS (transcutaneous auricular vagus nerve stimulation).** Non-invasive ear stimulation of the auricular vagal branch; the regulated, deployed cousin of auricular acupuncture.
+- **Cholinergic anti-inflammatory pathway.** Vagal efferent signaling that suppresses cytokine release (Tracey's "inflammatory reflex") — the broader framework the vagal-adrenal axis sits within.
+
+## Mind-body / placebo terms (Track 4)
+
+- **Placebo (active neurobiology).** Expectation/ritual-driven effects mediated by endogenous opioid and dopamine systems and descending pain modulation — measurable, not "nothing." The reason sham controls are hard.
+- **Nocebo.** The negative counterpart — expectation of harm producing real adverse effect.
+- **Psychosomatic / psychophysiological.** Mind-state effects on measurable bodily physiology (autonomic tone, HPA axis, immune markers).
+- **Qigong / tai chi / breathwork.** Movement-and-breath practices; tai chi has the strongest clinical evidence (balance/falls in older adults). Caution: breathing rate directly drives HRV, a common confound.
+
+## Integrative care / evidence terms (Track 5)
+
+- **Integrative medicine.** Combining conventional care with evidence-supported complementary approaches (vs. "alternative," which replaces conventional care).
+- **Integrative oncology.** The most developed integrative subspecialty; best evidence for chemo-induced nausea and cancer-related fatigue supportive care.
+- **GRADE.** Standard framework for rating certainty of evidence (high→very low). The target output schema for an automated evidence dashboard (project I).
+- **Living systematic review.** A review continuously updated as new trials appear — the format an LLM evidence pipeline naturally produces.
+- **NCCIH.** NIH National Center for Complementary and Integrative Health (directed by Helene Langevin). The credible US institutional home + funding source.
+- **WHO Traditional Medicine Strategy.** WHO's policy framework for integrating traditional medicine into health systems; the global-policy layer.
+
+## AI / deployed-model terms (cross-cutting + pset)
+
+- **TCM diagnostic AI.** Computer-vision/sensor systems automating traditional diagnosis — **tongue diagnosis (舌诊)**, pulse diagnosis (脉诊), facial diagnosis. The corner of the intersection with the most *actual clinical deployment*, largely in China.
+- **TCM-specific LLM.** Large language models fine-tuned on TCM corpora for syndrome differentiation (辨证) and prescription suggestion (e.g., the HuatuoGPT / Zhongjing / BianQue family). The other main deployed-AI surface.
+- **Syndrome differentiation (辨证论治, biànzhèng lùnzhì).** The core TCM diagnostic reasoning step (pattern → treatment) that TCM CDSS and TCM-LLMs try to automate.
+- **CDSS (clinical decision support system).** Software assisting clinical decisions; "TCM-CDSS" / herbal-prescription recommenders are deployed in some Chinese hospitals.
+- **RAG (retrieval-augmented generation).** Grounding an LLM's output in retrieved source documents — the technique that makes ethnopharmacology triage (project G) and KG extraction (F/H) trustworthy.

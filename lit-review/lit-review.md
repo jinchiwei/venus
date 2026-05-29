@@ -1,5 +1,7 @@
 # Lit Review — Fascia ↔ Meridians/Acupuncture (2026-05-15)
 
+> **Scope note (added 2026-05-29).** This is the **Track 1 (anatomical substrate)** deep dive — the deepest, most rigorous synthesis in venus, but only one of the project's five tracks. For the full East-West map (ethnopharmacology, neuroimmune, mind-body, integrative care), see `docs/tracks.md`. Track 3 (neuromodulation/neuroimmune) overlaps heavily with §1e and §5 here — the Ma 2021 vagal-adrenal axis is shared. Tracks 2/4/5 don't have a standalone deep review yet; their living literature is the `venus` autofeeder feed.
+
 **Source:** PubMed (8 queries, ~50 abstracts retrieved + 17 metadata pulls) + targeted web search for the NYT framing, the Cochrane evidence base, and recent reviews. All paper-level claims below cite PubMed via DOI per the MCP tool's attribution requirement.
 
 **Question:** Where does the evidence actually stand in 2026 on the claim that fascia / the interstitium is the anatomical substrate of TCM meridians and acupoints, and that this provides a "missing piece" linking Eastern and Western medicine?

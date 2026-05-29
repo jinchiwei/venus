@@ -1,0 +1,192 @@
+{
+  "deck_md_hash": "d37bae7530befead9f62d51d02e087c5b42cd4acf419e2d499bc4111d8d9ce28",
+  "mode": "expressive",
+  "shake_seed": "1915d21e20d049d69d2444ebdafd0be9",
+  "slides": [
+    {
+      "content_hash": "10198583ee70fa66e11d2ead7581aacf2d1c882f8d739aeed9342b3f4f66bae3-divider",
+      "kind": "section-divider",
+      "params": {
+        "accent_hex": "#40E0D0",
+        "label": "Motivation",
+        "notes": "Motivation\nTransition slide. We open with why this question is worth a clinical-AI audience's time."
+      },
+      "slide_id": "divider-h1-motivation/h2-the-question"
+    },
+    {
+      "content_hash": "10198583ee70fa66e11d2ead7581aacf2d1c882f8d739aeed9342b3f4f66bae3",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "TH = THEME_RGBS if len(THEME_RGBS) >= 3 else [TURQUOISE_RGB, DEEPPINK_RGB, AMBER_RGB]\n_add_text(slide, 'Traditional and East-Asian medicine serves hundreds of millions of people and is formal health policy in China, Korea, and beyond.', left=body_l, top=body_top, width=body_w, height=0.66, size=16, color_rgb=INK_RGB, font=SANS_FONT)\n_add_text(slide, 'It is also the hardest part of medicine to hand to AI: subjective inputs (tongue color, pulse quality, \"pattern\"), a contested ground truth, and an uneven evidence base.', left=body_l, top=body_top+0.70, width=body_w, height=0.7, size=16, color_rgb=INK_RGB, font=SANS_FONT)\nband_t = body_top + 1.62\nband_h = 1.46\n_add_rect(slide, left=body_l, top=band_t, width=body_w, height=band_h, fill_rgb=accent_rgb)\n_add_text(slide, 'Where has AI actually shipped in real clinics at the East-West intersection?', left=body_l+0.42, top=band_t+0.2, width=body_w-0.84, height=band_h-0.4, size=27, color_rgb=_text_on(accent_rgb), font=MONO_FONT, bold=True, anchor=MSO_ANCHOR.MIDDLE)\nbeats = [('The deployed question, not the research one', TH[0]), ('What works, what fails, and how success is measured', TH[1]), ('A tiny deployed footprint against an enormous literature', TH[2])]\nby = band_t + band_h + 0.34\nbw = (body_w - 0.6) / 3\nfor i in range(len(beats)):\n    txt, col = beats[i]\n    bx = body_l + i * (bw + 0.3)\n    _add_rect(slide, left=bx, top=by+0.05, width=0.16, height=0.16, fill_rgb=col)\n    _add_text(slide, txt, left=bx+0.30, top=by-0.06, width=bw-0.30, height=0.95, size=12.5, color_rgb=INK_RGB, font=SANS_FONT)",
+        "lede": "",
+        "notes": "The question\nWhat this shows: the setup, then the actual question of the talk in the colored band, then three framing beats. What to say: traditional and East-Asian medicine is not niche, it serves hundreds of millions and is formal health policy in China and Korea. But it is uniquely hard for AI because the inputs are subjective (tongue color, pulse quality, the TCM idea of a 'pattern' or syndrome), the ground truth is contested, and the evidence base is uneven. So the question I am asking is the deployed one, not the research one: where has AI actually shipped in real clinics here? Key point to land: there is a huge gap between an enormous research literature and a tiny deployed footprint. Transition: here is why that gap is worth your attention.",
+        "section_label": "Motivation",
+        "title": "The question"
+      },
+      "slide_id": "h1-motivation/h2-the-question"
+    },
+    {
+      "content_hash": "2a4e2454a69d2739e6fd8b74d5543cb9ed2f40552e5841dfbe9b61aadc5c0753",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "items = [('Access', 'AI triage or diagnosis could extend scarce TCM expertise into community clinics, which is exactly how the deployed Chinese systems are pitched.', TURQUOISE_RGB),\n         ('A hard test bed', 'Subjective, multimodal, weakly-labeled clinical data is precisely where mainstream clinical AI also struggles.', DEEPPINK_RGB),\n         ('A policy frontier', 'WHO has a Traditional Medicine Strategy; NIH has NCCIH. Regulation (China NMPA vs the US FDA) shapes what gets deployed.', AMBER_RGB),\n         ('A cautionary case', 'Black-box output against a contested ground truth is where deployed clinical models go wrong, everywhere.', BLUEVIOLET_RGB)]\ngap = 0.3\ncw = (body_w - gap) / 2\nchh = (body_h - gap) / 2\nfor i in range(len(items)):\n    lab, bdy, col = items[i]\n    r = i // 2\n    c = i % 2\n    x = body_l + c * (cw + gap)\n    y = body_top + r * (chh + gap)\n    _add_rect(slide, left=x, top=y, width=cw, height=chh, fill_rgb=WHITE_RGB)\n    _add_rect(slide, left=x, top=y, width=0.13, height=chh, fill_rgb=col)\n    _add_text(slide, lab, left=x+0.36, top=y+0.22, width=cw-0.56, height=0.5, size=17, color_rgb=col, font=MONO_FONT, bold=True)\n    _add_text(slide, bdy, left=x+0.36, top=y+0.78, width=cw-0.62, height=chh-1.0, size=13, color_rgb=INK_RGB, font=SANS_FONT)",
+        "lede": "",
+        "notes": "Why it matters\nWhat this shows: four reasons this matters, one per quadrant. What to say, plainly: first, access, AI is pitched as a way to stretch scarce TCM expertise into community and rural clinics, and that is the real driver behind the deployed Chinese systems. Second, it is a hard test bed, subjective multimodal weakly-labeled data is exactly where mainstream clinical AI also struggles, so lessons transfer. Third, it is a real policy frontier, the WHO has a Traditional Medicine Strategy and the NIH funds this through NCCIH, and the regulatory split between China's NMPA and the US FDA explains a lot of what gets deployed where. Fourth, it is a cautionary case, a black-box model judged against a contested ground truth is exactly where deployed clinical models go wrong. Transition: that fourth point is really a magnified version of a problem every deployed model has, so let us look at what is actually out there.",
+        "section_label": "Motivation",
+        "title": "Why it matters"
+      },
+      "slide_id": "h1-motivation/h2-why-it-matters"
+    },
+    {
+      "content_hash": "d2834c8152416ffcaf0cfb2916b3d5c4cde7203431212c0b5ef3e0fd3c9411e7-divider",
+      "kind": "section-divider",
+      "params": {
+        "accent_hex": "#40E0D0",
+        "label": "What is deployed",
+        "notes": "What is deployed\nTransition slide into the survey core: the three places AI actually touches this field."
+      },
+      "slide_id": "divider-h1-what-is-deployed/h2-three-surfaces-three-maturities"
+    },
+    {
+      "content_hash": "d2834c8152416ffcaf0cfb2916b3d5c4cde7203431212c0b5ef3e0fd3c9411e7",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "fw = body_w * 0.66\n_fit_image(slide, \"/Users/jinchiwei/arcadia/venus/talks/cph200c-ps3/figures/maturity_gradient.png\", left=body_l, top=body_top, max_w=fw, max_h=body_h)\npx = body_l + fw + 0.4\npw = body_w - fw - 0.4\n_add_text(slide, 'Deployment falls off as you move from perception to reasoning to recommendation.', left=px, top=body_top+0.05, width=pw, height=1.1, size=14, color_rgb=INK_RGB, font=SANS_FONT)\nlabels = [('Tongue / pulse', 'deployed at scale', TURQUOISE_RGB), ('TCM language models', 'piloting', DEEPPINK_RGB), ('Acupuncture CDS', 'pre-deployment', AMBER_RGB)]\nly = body_top + 1.45\nfor i in range(len(labels)):\n    a, b, col = labels[i]\n    yy = ly + i * 0.82\n    _add_rect(slide, left=px, top=yy+0.05, width=0.18, height=0.18, fill_rgb=col)\n    _add_text(slide, a, left=px+0.32, top=yy-0.04, width=pw-0.32, height=0.36, size=13.5, color_rgb=INK_RGB, font=MONO_FONT, bold=True)\n    _add_text(slide, b, left=px+0.32, top=yy+0.30, width=pw-0.32, height=0.32, size=11.5, color_rgb=MUTED_RGB, font=SANS_FONT)",
+        "lede": "",
+        "notes": "Three surfaces\nWhat this shows: the thesis figure. Three surfaces where AI touches this field, plotted by how far each has actually been deployed. How to read it: the bars run left (research only) to right (deployed at scale). What to say: there are three surfaces, tongue and pulse diagnosis (perception), TCM language models (reasoning), and acupuncture decision support (recommendation). The single claim of this slide is that deployment maturity drops as you move from perception to reasoning to recommendation. The harder the cognitive task and the softer the ground truth, the less has actually shipped. Transition: let us walk them top to bottom, starting with the one that is genuinely deployed.",
+        "section_label": "What is deployed",
+        "title": "Three surfaces, three maturities"
+      },
+      "slide_id": "h1-what-is-deployed/h2-three-surfaces-three-maturities"
+    },
+    {
+      "content_hash": "9cc1e0b608da3e0e59cc2ac12cdbb6f5fb90c770a9c80113f52a911e8a08e168",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "rows = [('Multi-hospital validation', 'Device-based deep-learning tongue analysis (standardized capture, color correction, segmentation), validated on 2,738 patients across four Sichuan TCM hospitals.', 'Front. Physiol. 2025'),\n        ('Community rollout', 'A TCM constitution-identification device deployed across 11 Guangzhou communities by late 2023.', 'China Daily 2024'),\n        ('Consumer scale', 'Tongue mini-programs return a \"health report\" from a phone photo in under two minutes.', '')]\nrh = (body_h - 0.4) / 3\nfor i in range(len(rows)):\n    lab, bdy, cite = rows[i]\n    y = body_top + i * (rh + 0.2)\n    _add_rect(slide, left=body_l, top=y, width=body_w, height=rh, fill_rgb=WHITE_RGB)\n    _add_rect(slide, left=body_l, top=y, width=0.92, height=rh, fill_rgb=accent_rgb)\n    _add_text(slide, str(i+1), left=body_l, top=y, width=0.92, height=rh, size=30, color_rgb=_text_on(accent_rgb), font=MONO_FONT, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)\n    _add_text(slide, lab, left=body_l+1.18, top=y+0.18, width=body_w-3.4, height=0.42, size=16, color_rgb=INK_RGB, font=MONO_FONT, bold=True)\n    _add_text(slide, bdy, left=body_l+1.18, top=y+0.62, width=body_w-3.6, height=rh-0.74, size=12.5, color_rgb=INK_RGB, font=SANS_FONT)\n    if cite:\n        _add_text(slide, cite, left=body_l+body_w-2.05, top=y+0.16, width=1.9, height=0.4, size=10.5, color_rgb=accent_rgb, font=MONO_FONT, align=PP_ALIGN.RIGHT)",
+        "lede": "",
+        "notes": "Surface 1: tongue diagnosis\nWhat this shows: three pieces of evidence that tongue-diagnosis AI is genuinely deployed. What to say: this is the concrete answer to 'is anything actually shipped'. A device-based deep-learning tongue system, with dedicated imaging hardware that standardizes capture and corrects color, was validated on 2,738 patients across four Sichuan TCM hospitals. A separate constitution-identification device was rolled out across 11 Guangzhou communities by late 2023. And consumer phone apps return a tongue 'health report' in under two minutes. The thing to emphasize: the hardware is the unsung enabler, controlled lighting is doing a lot of the work, because uncontrolled phone photos are the main failure mode. One caveat to flag now: 'validated' here means it agreed with expert labels on held-out data, which we will come back to. Transition: the next surface, language models, is busier but much less deployed.",
+        "section_label": "What is deployed",
+        "title": "Surface 1: tongue-diagnosis AI"
+      },
+      "slide_id": "h1-what-is-deployed/h2-surface-1-tongue-diagnosis-ai"
+    },
+    {
+      "content_hash": "4af40afff9303499db533773ae722f226567fb75fb93c9e1e8b2a4edbf9d756a",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "TH = THEME_RGBS if len(THEME_RGBS) >= 3 else [TURQUOISE_RGB, DEEPPINK_RGB, AMBER_RGB]\nitems = [('Models', 'A wave of TCM-tuned LLMs for syndrome differentiation: BianCang, Qibo, the Zhongjing / HuatuoGPT family.', 'arXiv 2411.11027', TH[0]),\n         ('Reasoning', 'Method work teaching LLMs TCM diagnostic reasoning, scored against expert annotation.', 'JMIR Med Inform 2025', TH[1]),\n         ('Benchmarks', 'Dedicated suites now include content-safety and ethics tasks, tested across 15 models.', 'TCM-BEST4SDT 2025', TH[2])]\nnote_h = 0.78\nzone_h = body_h - note_h - 0.3\nrh = zone_h / 3\nfor i in range(len(items)):\n    lab, bdy, cite, col = items[i]\n    y = body_top + i * rh\n    _add_rect(slide, left=body_l, top=y+0.06, width=0.16, height=rh-0.28, fill_rgb=col)\n    _add_text(slide, lab, left=body_l+0.36, top=y+0.02, width=2.6, height=rh-0.2, size=15, color_rgb=col, font=MONO_FONT, bold=True)\n    _add_text(slide, bdy, left=body_l+2.9, top=y+0.02, width=body_w-2.9-2.0, height=rh-0.2, size=12.5, color_rgb=INK_RGB, font=SANS_FONT)\n    if cite:\n        _add_text(slide, cite, left=body_l+body_w-1.95, top=y+0.04, width=1.85, height=0.5, size=10.5, color_rgb=MUTED_RGB, font=MONO_FONT, align=PP_ALIGN.RIGHT)\nny = body_top + body_h - note_h\n_add_rect(slide, left=body_l, top=ny, width=body_w, height=note_h, fill_rgb=accent_rgb)\n_add_text(slide, 'The signal here is maturing evaluation, not bedside deployment: integration is local or cloud tooling, real adoption is limited.', left=body_l+0.3, top=ny, width=body_w-0.6, height=note_h, size=14, color_rgb=_text_on(accent_rgb), font=SANS_FONT, italic=True, anchor=MSO_ANCHOR.MIDDLE)",
+        "lede": "",
+        "notes": "Surface 2: TCM LLMs\nWhat this shows: the LLM surface in three rows, plus a caveat band. What to say: there is a wave of TCM-tuned language models aimed at syndrome differentiation, which is the TCM reasoning chain from pathogenesis to syndrome to a suggested treatment, models like BianCang, Qibo, and the Zhongjing or HuatuoGPT family. There is method work on teaching models that reasoning process and scoring it against expert annotation, and there are now dedicated benchmarks that even include content-safety and ethics tasks, run across 15 models. The honest status, in the band: this is maturing evaluation, not bedside deployment, integration is local or cloud tooling and real adoption is limited. Transition: the third surface, acupuncture decision support, is the least mature of all.",
+        "section_label": "What is deployed",
+        "title": "Surface 2: TCM large language models"
+      },
+      "slide_id": "h1-what-is-deployed/h2-surface-2-tcm-large-language-models"
+    },
+    {
+      "content_hash": "f31e4fa03d1df1c66cacc4ca636c46a2176c810c12b6751f378ee649a694c9d2",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "TH = THEME_RGBS if len(THEME_RGBS) >= 3 else [TURQUOISE_RGB, DEEPPINK_RGB, AMBER_RGB]\nlw = body_w * 0.55\nch = (body_h - 0.3) / 2\ncards = [('Neuro-symbolic CDSS', 'Structured chain-of-thought paired with a knowledge-graph safety check that constrains unsafe recommendations.', 'CORE-Acu 2026', TH[0]),\n         ('Reviews', '2025 to 2026 surveys frame AI-guided point selection and outcome prediction as emerging and mostly pre-deployment.', '', TH[1])]\nfor i in range(len(cards)):\n    lab, bdy, cite, col = cards[i]\n    y = body_top + i * (ch + 0.3)\n    _add_rect(slide, left=body_l, top=y, width=lw, height=ch, fill_rgb=WHITE_RGB)\n    _add_rect(slide, left=body_l, top=y, width=lw, height=0.1, fill_rgb=col)\n    _add_text(slide, lab, left=body_l+0.28, top=y+0.26, width=lw-0.5, height=0.45, size=16, color_rgb=col, font=MONO_FONT, bold=True)\n    _add_text(slide, bdy, left=body_l+0.28, top=y+0.78, width=lw-0.56, height=ch-1.1, size=12.5, color_rgb=INK_RGB, font=SANS_FONT)\n    if cite:\n        _add_text(slide, cite, left=body_l+0.28, top=y+ch-0.42, width=lw-0.56, height=0.32, size=10.5, color_rgb=MUTED_RGB, font=MONO_FONT)\npx = body_l + lw + 0.4\npw = body_w - lw - 0.4\n_add_rect(slide, left=px, top=body_top, width=pw, height=body_h, fill_rgb=accent_rgb)\n_add_text(slide, 'The pattern that travels', left=px+0.34, top=body_top+0.4, width=pw-0.68, height=0.6, size=18, color_rgb=_text_on(accent_rgb), font=MONO_FONT, bold=True)\n_add_text(slide, 'When the ground truth is soft, builders bolt a knowledge-graph guardrail onto the model. That is a transferable idea for any high-uncertainty deployed system.', left=px+0.34, top=body_top+1.2, width=pw-0.68, height=body_h-1.6, size=15.5, color_rgb=_text_on(accent_rgb), font=SANS_FONT)",
+        "lede": "",
+        "notes": "Surface 3: acupuncture CDS\nWhat this shows: two small cards on the left for the state of the art, and a feature panel on the right for the one idea worth keeping. What to say: this is the earliest-stage surface. CORE-Acu pairs a structured reasoning trace with a knowledge-graph safety check that blocks unsafe recommendations, and the 2025 to 2026 reviews frame AI-guided point selection as emerging and mostly pre-deployment. The durable takeaway is in the panel: when the ground truth is soft, builders bolt a knowledge-graph guardrail onto the model, and that design pattern generalizes to any high-uncertainty deployed system. Transition: that is the tour, now let us judge it, what works and what does not.",
+        "section_label": "What is deployed",
+        "title": "Surface 3: acupuncture decision support"
+      },
+      "slide_id": "h1-what-is-deployed/h2-surface-3-acupuncture-decision-support"
+    },
+    {
+      "content_hash": "b3b5b087cfbac2785abcf968dd8b9eb3a2a279ffc37952a65c1555ebff880631-divider",
+      "kind": "section-divider",
+      "params": {
+        "accent_hex": "#F0C840",
+        "label": "Results",
+        "notes": "Results\nTransition slide: from what exists to whether it works and how we know."
+      },
+      "slide_id": "divider-h1-results/h2-what-works-what-does-not"
+    },
+    {
+      "content_hash": "b3b5b087cfbac2785abcf968dd8b9eb3a2a279ffc37952a65c1555ebff880631",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "gap = 0.35\ncw = (body_w - gap) / 2\npanels = [('WORKS', TURQUOISE_RGB, ['Standardized perception with a capture device: tongue segmentation and classification.', 'Constrained deployment with a TCM clinician in the loop (community screening, workload relief).']),\n          ('DOES NOT YET', DEEPPINK_RGB, ['Open-ended LLM diagnosis or prescription: black-box output against contested ground truth erodes clinician trust. (Front. AI 2025)', 'Generalization: cross-hospital and capture-condition distribution shift degrades performance.'])]\nhh = 0.62\nfor i in range(len(panels)):\n    head, col, pts = panels[i]\n    x = body_l + i * (cw + gap)\n    _add_rect(slide, left=x, top=body_top, width=cw, height=body_h, fill_rgb=WHITE_RGB)\n    _add_rect(slide, left=x, top=body_top, width=cw, height=hh, fill_rgb=col)\n    _add_text(slide, head, left=x+0.28, top=body_top, width=cw-0.5, height=hh, size=17, color_rgb=_text_on(col), font=MONO_FONT, bold=True, anchor=MSO_ANCHOR.MIDDLE)\n    for j in range(len(pts)):\n        py = body_top + hh + 0.32 + j * ((body_h - hh - 0.5) / 2)\n        _add_rect(slide, left=x+0.30, top=py+0.06, width=0.13, height=0.13, fill_rgb=col)\n        _add_text(slide, pts[j], left=x+0.58, top=py-0.06, width=cw-0.86, height=(body_h - hh - 0.5)/2 - 0.1, size=13, color_rgb=INK_RGB, font=SANS_FONT)",
+        "lede": "",
+        "notes": "What works, what does not\nWhat this shows: a clean split, what works on the left, what does not yet on the right. What to say: what works is narrow standardized perception with a capture device, tongue segmentation and classification, and constrained deployment with a human clinician in the loop for screening and workload relief. The common thread is a bounded task, a controlled input, and human oversight. What does not work yet is open-ended diagnosis or prescription from a language model, where a black box judged against contested ground truth erodes clinician trust, and generalization, where moving across hospitals or capture conditions degrades performance. Key point: notice that 'works' almost always means a held-out accuracy or F1 against expert labels, not a patient-outcome trial. Transition: that measurement gap is the most important point of the talk, so the next slide unpacks it.",
+        "section_label": "Results",
+        "title": "What works, what does not"
+      },
+      "slide_id": "h1-results/h2-what-works-what-does-not"
+    },
+    {
+      "content_hash": "0471f3d9269bcdf650c76888a1cdc4338a9aa5d3d74b88a9068a765fa8e138f8",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "fw = body_w * 0.56\n_fit_image(slide, \"/Users/jinchiwei/arcadia/venus/talks/cph200c-ps3/figures/measurement_ladder.png\", left=body_l, top=body_top, max_w=fw, max_h=body_h-0.35)\n_add_text(slide, 'Mirrors the sham-control problem in acupuncture trials (venus Track 5): defining the comparator is the hard part.', left=body_l, top=body_top+body_h-0.32, width=fw, height=0.32, size=10.5, color_rgb=MUTED_RGB, font=SANS_FONT)\npx = body_l + fw + 0.4\npw = body_w - fw - 0.4\n_add_text(slide, 'Typical metric', left=px, top=body_top+0.05, width=pw, height=0.4, size=15, color_rgb=accent_rgb, font=MONO_FONT, bold=True)\n_add_text(slide, 'accuracy / F1 / AUC versus expert TCM annotations, sometimes inter-rater agreement.', left=px, top=body_top+0.5, width=pw, height=0.9, size=13, color_rgb=INK_RGB, font=SANS_FONT)\n_add_text(slide, 'Rarely measured', left=px, top=body_top+1.55, width=pw, height=0.4, size=15, color_rgb=accent_rgb, font=MONO_FONT, bold=True)\n_add_text(slide, 'patient outcomes, prospective trials, calibration, real-world effectiveness.', left=px, top=body_top+2.0, width=pw, height=0.9, size=13, color_rgb=INK_RGB, font=SANS_FONT)\ncy = body_top + 3.1\nchh = body_h - 3.1\n_add_rect(slide, left=px, top=cy, width=pw, height=chh, fill_rgb=accent_rgb)\n_add_text(slide, 'The catch: agreeing with the expert label is not the same as being right about the patient.', left=px+0.26, top=cy+0.18, width=pw-0.52, height=chh-0.36, size=14.5, color_rgb=_text_on(accent_rgb), font=SANS_FONT, bold=True, anchor=MSO_ANCHOR.MIDDLE)",
+        "lede": "",
+        "notes": "How success is measured\nWhat this shows: the validation ladder on the left and the catch on the right. How to read the ladder: each rung is a stronger kind of evidence, from agreeing with one expert's label at the bottom up to a patient-outcome RCT at the top, and the marker shows the field sitting near the bottom rung. What to say: the typical metric is accuracy, F1, or AUC versus expert TCM annotations. What is rarely measured is the thing that matters, patient outcomes, prospective trials, calibration. The catch, which is the punchline: the label is another clinician's diagnosis inside a contested framework, so agreeing with the expert is not the same as being right about the patient. For this audience: optimizing agreement with a soft label is fine for a bounded perception task with a device, and dangerous for an autonomous treatment recommender. This mirrors the sham-control problem in acupuncture trials, defining a good comparator is the hard part of the whole field. Transition: with that in mind, here are the takeaways. Expect questions here, linger on the ladder.",
+        "section_label": "Results",
+        "title": "How success is measured, and the catch"
+      },
+      "slide_id": "h1-results/h2-how-success-is-measured-and-the-catch"
+    },
+    {
+      "content_hash": "b748e6b4cdc4c255b4ac2767f1094df7426ae40e5b6a9710f7e9976f2cd7ce48-divider",
+      "kind": "section-divider",
+      "params": {
+        "accent_hex": "#40E0D0",
+        "label": "Conclusion",
+        "notes": "Conclusion\nTransition slide into synthesis."
+      },
+      "slide_id": "divider-h1-conclusion/h2-takeaways"
+    },
+    {
+      "content_hash": "b748e6b4cdc4c255b4ac2767f1094df7426ae40e5b6a9710f7e9976f2cd7ce48",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "items = [('01', 'Real but narrow, and China-concentrated. Dominated by device-based tongue diagnosis; LLMs and acupuncture CDS are mostly pilots.', TURQUOISE_RGB),\n         ('02', 'China ships, the West publishes. The asymmetry is driven by regulation and by who will accept a soft ground truth. Almost nothing is FDA-cleared.', DEEPPINK_RGB),\n         ('03', 'A pattern for clinical AI everywhere: standardize the input, keep a human in the loop, add a safety constraint when the ground truth is soft.', AMBER_RGB)]\nbh = (body_h - 0.4) / 3\nfor i in range(len(items)):\n    num, txt, col = items[i]\n    y = body_top + i * (bh + 0.2)\n    _add_rect(slide, left=body_l, top=y, width=body_w, height=bh, fill_rgb=WHITE_RGB)\n    _add_rect(slide, left=body_l, top=y, width=1.25, height=bh, fill_rgb=col)\n    _add_text(slide, num, left=body_l, top=y, width=1.25, height=bh, size=34, color_rgb=_text_on(col), font=MONO_FONT, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)\n    _add_text(slide, txt, left=body_l+1.55, top=y, width=body_w-1.85, height=bh, size=15, color_rgb=INK_RGB, font=SANS_FONT, anchor=MSO_ANCHOR.MIDDLE)",
+        "lede": "",
+        "notes": "Takeaways\nWhat this shows: three numbered takeaways. What to say: one, deployed AI here is real but narrow and concentrated in China, dominated by device-based tongue diagnosis, while language models and acupuncture decision support are mostly pilots. Two, and this is the quotable line, China ships and the West publishes, and that asymmetry is driven by regulation and by who is willing to accept a soft ground truth, almost nothing here is FDA-cleared. Three, the lesson that travels back to clinical AI everywhere, standardize the input, keep a human in the loop, and add a safety constraint when the ground truth is soft. Transition: and here is where I think the real value is going.",
+        "section_label": "Conclusion",
+        "title": "Takeaways"
+      },
+      "slide_id": "h1-conclusion/h2-takeaways"
+    },
+    {
+      "content_hash": "a58e289b3b544fd7317f3ef259315d7d26bd52cbe5d2a3983a2292dde364caea",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "TH = THEME_RGBS if len(THEME_RGBS) >= 3 else [TURQUOISE_RGB, DEEPPINK_RGB, AMBER_RGB]\nitems = [('Outcome-grounded metrics', 'Move from \"agrees with the expert\" to patient outcomes, prospective and registered.', TURQUOISE_RGB),\n         ('Multimodal fusion', 'Tongue, pulse, history, and labs with explicit uncertainty, not a single black box. (Sci. Bull. 2026)', DEEPPINK_RGB),\n         ('Drug discovery is the real win', 'The most validated AI-and-traditional-medicine result is ethnopharmacology (the artemisinin lineage, venus Track 2), not bedside diagnosis.', AMBER_RGB),\n         ('Honest evidence infrastructure', 'Automated, living grading of integrative-medicine trials (venus Track 5).', BLUEVIOLET_RGB)]\nrh = (body_h - 0.45) / 4\nfor i in range(len(items)):\n    lab, bdy, col = items[i]\n    y = body_top + i * (rh + 0.15)\n    _add_rect(slide, left=body_l, top=y, width=body_w, height=rh, fill_rgb=WHITE_RGB)\n    _add_flat_shape(slide, MSO_SHAPE.RIGHT_ARROW, left=body_l+0.26, top=y+rh/2-0.16, width=0.42, height=0.32, fill_rgb=col)\n    _add_text(slide, lab, left=body_l+1.0, top=y+0.1, width=3.7, height=rh-0.2, size=15, color_rgb=col, font=MONO_FONT, bold=True, anchor=MSO_ANCHOR.MIDDLE)\n    _add_text(slide, bdy, left=body_l+4.85, top=y+0.1, width=body_w-5.1, height=rh-0.2, size=12.5, color_rgb=INK_RGB, font=SANS_FONT, anchor=MSO_ANCHOR.MIDDLE)",
+        "lede": "",
+        "notes": "Next directions\nWhat this shows: four directions, as arrows. What to say: move the field's metric from agreeing with an expert toward registered patient outcomes. Fuse modalities, tongue plus pulse plus history plus labs, with explicit uncertainty instead of one black box. The deliberate twist in the third row: the most validated result from AI plus traditional medicine is not bedside diagnosis at all, it is drug discovery, the artemisinin lineage, where a traditional remedy yielded a real validated drug, and that is venus Track 2. And fourth, build honest evidence infrastructure, automated living grading of integrative-medicine trials. Transition: so the honest answer to the title is, partly, and mostly in one place for one task. Hand to questions.",
+        "section_label": "Conclusion",
+        "title": "Promising next directions"
+      },
+      "slide_id": "h1-conclusion/h2-promising-next-directions"
+    },
+    {
+      "content_hash": "5bad14d0dec4154204731e2b9d94674f1b801cc64016d978e53b159edc74c43e",
+      "kind": "freeform",
+      "params": {
+        "_provenance": "agent",
+        "code": "rows = [['#', 'Source', 'Venue / year'],\n        ['1', 'Tongue analysis system, multi-hospital validation', 'Front. Physiology, 2025'],\n        ['2', 'TCM constitution-ID device, community deployment', 'China Daily, 2024'],\n        ['3', 'BianCang TCM LLM', 'arXiv:2411.11027'],\n        ['4', 'Syndrome-differentiation reasoning in LLMs', 'JMIR Med. Informatics, 2025'],\n        ['5', 'TCM-BEST4SDT benchmark', 'arXiv:2512.02816'],\n        ['6', 'CORE-Acu acupuncture CDSS', 'arXiv:2603.08321'],\n        ['7', 'AI-guided acupuncture decision making (review)', 'Front. Medicine, 2026'],\n        ['8', 'AI in traditional medicine: evidence, barriers, roadmap', 'Front. AI, 2025'],\n        ['9', 'AI-driven TCM diagnosis: multimodal fusion + LLM', 'Science Bulletin, 2026'],\n        ['10', 'AI in TCM: mechanism to real-world evidence to CDS', 'Chinese J. Natural Medicines, 2025']]\n_add_table(slide, rows=rows, left=body_l, top=body_top+0.05, width=body_w, max_height=body_h-0.15, header_rgb=accent_rgb)",
+        "lede": "",
+        "notes": "References\nLeave this up during questions. If asked for the single strongest deployment claim, point to row 1, the multi-hospital tongue system on 2,738 patients, and row 2, the 11-community rollout. The list is weighted to the last year per the assignment rubric.",
+        "section_label": "Conclusion",
+        "title": "References"
+      },
+      "slide_id": "h1-conclusion/h2-references"
+    }
+  ],
+  "theme": "bone",
+  "version": 1
+}
